@@ -82,9 +82,7 @@ async def delete_session(session_id: int, user_id: str = Depends(get_current_use
 
 
 @router.get("/{session_id}/runs")
-async def list_session_runs(
-    session_id: int, user_id: str = Depends(get_current_user), db=Depends(get_db)
-) -> Dict:
+async def list_session_runs(session_id: int, user_id: str = Depends(get_current_user), db=Depends(get_db)) -> Dict:
     """Get complete session history organized by runs"""
 
     try:
@@ -96,9 +94,7 @@ async def list_session_runs(
             raise HTTPException(status_code=404, detail="Session not found or access denied")
 
         # 2. Get ordered runs for session
-        runs = db.get(
-            Run, filters={"session_id": session_id, "user_id": user_id}, order="asc", return_json=False
-        )
+        runs = db.get(Run, filters={"session_id": session_id, "user_id": user_id}, order="asc", return_json=False)
         if not runs.status:
             raise HTTPException(status_code=500, detail="Database error while fetching runs")
 

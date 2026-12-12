@@ -42,9 +42,7 @@ async def get_team(team_id: int, user_id: str = Depends(get_current_user), db=De
 
 
 @router.post("/")
-async def create_team(
-    team: TeamRequest, user_id: str = Depends(get_current_user), db=Depends(get_db)
-) -> Dict:
+async def create_team(team: TeamRequest, user_id: str = Depends(get_current_user), db=Depends(get_db)) -> Dict:
     """Create a new team"""
     response = db.create_owned(Team(component=team.component), user_id)
     if not response.status:

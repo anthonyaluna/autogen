@@ -74,9 +74,7 @@ def test_write_models_ignore_owner_and_ids() -> None:
     run = CreateRunRequest.model_validate({"id": 42, "user_id": OWNER, "session_id": 7})
     team = TeamRequest.model_validate({"id": 42, "user_id": OWNER, "component": {"label": "Team"}})
     gallery = GalleryRequest.model_validate({"id": 42, "user_id": OWNER, "config": {"name": "Gallery"}})
-    settings = SettingsRequest.model_validate(
-        {"id": 42, "user_id": OWNER, "config": SettingsConfig().model_dump()}
-    )
+    settings = SettingsRequest.model_validate({"id": 42, "user_id": OWNER, "config": SettingsConfig().model_dump()})
 
     for request_model in (session, run, team, gallery, settings):
         assert "id" not in request_model.model_dump()

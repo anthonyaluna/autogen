@@ -186,9 +186,7 @@ class DatabaseManager:
                     if existing_model.user_id != model.user_id:
                         raise ValueError("Cannot change entity ownership")
                     model.updated_at = datetime.now()
-                    for key, value in model.model_dump(
-                        exclude={"id", "user_id", "created_at"}
-                    ).items():
+                    for key, value in model.model_dump(exclude={"id", "user_id", "created_at"}).items():
                         setattr(existing_model, key, value)
                     model = existing_model
                     session.add(model)
@@ -234,9 +232,7 @@ class DatabaseManager:
 
         return Response(
             message=(
-                f"{model_class.__name__} Created Successfully"
-                if status
-                else f"Failed to create {model_class.__name__}"
+                f"{model_class.__name__} Created Successfully" if status else f"Failed to create {model_class.__name__}"
             ),
             status=status,
             data=model.model_dump() if return_json else model,
